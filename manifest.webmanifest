@@ -1,0 +1,19 @@
+{
+  "name": "FluencyFlow B1 — Luyện Giao Tiếp Tiếng Anh",
+  "short_name": "FluencyFlow",
+  "description": "Lộ trình thực hành giao tiếp tiếng Anh khoa học từ B1 lên B2 trên điện thoại và máy tính.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f8fc",
+  "theme_color": "#4f46e5",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

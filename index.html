@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="FluencyFlow" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <title>FluencyFlow B1 — Luyện Giao Tiếp Tiếng Anh Thực Chiến A–Z</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" x2="12" y1="19" y2="22"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">FluencyFlow</div>
+          <div class="brand-tag">B1 → Giao tiếp thực chiến</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Điều hướng chính">
+        <button class="nav-item active" data-view="roadmap">
+          <span class="nav-icon">🗺️</span>
+          <span>Lộ trình 12 tuần</span>
+        </button>
+        <button class="nav-item" data-view="lab">
+          <span class="nav-icon">⚡</span>
+          <span>Phòng luyện nhanh</span>
+        </button>
+        <button class="nav-item" data-view="srs">
+          <span class="nav-icon">🧠</span>
+          <span>Ôn tập SRS</span>
+          <span class="badge-pill" id="nav-srs-count">0</span>
+        </button>
+        <button class="nav-item" data-view="kpi">
+          <span class="nav-icon">📈</span>
+          <span>Chỉ số B1 → B2</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-header">
+          <span>Chế độ hôm nay</span>
+          <span class="streak-pill" id="sidebar-streak">🔥 1 ngày</span>
+        </div>
+        <div class="mode-toggle" role="group" aria-label="Chọn thời lượng học">
+          <button class="mode-btn active" data-mode="standard">Chuẩn 45p</button>
+          <button class="mode-btn" data-mode="busy">Bận rộn 15p</button>
+        </div>
+        <p class="sidebar-hint" id="mode-hint">Đủ 5 bước SLA: Nghe nối âm → Lego → Shadowing → 4/3/2 → Roleplay.</p>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-row">
+          <button class="settings-trigger" id="open-settings-btn" style="flex:1;">
+            <span>⚙️</span> Cài đặt & AI
+          </button>
+          <button class="icon-btn" id="desktop-theme-btn" title="Đổi giao diện Sáng / Tối dịu mắt" aria-label="Đổi giao diện">🌙</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Top Bar -->
+    <header class="mobile-header">
+      <div class="mobile-brand-wrap">
+        <div class="mobile-logo-dot" aria-hidden="true">🎙️</div>
+        <div>
+          <div class="mobile-brand">FluencyFlow B1</div>
+        </div>
+      </div>
+      <div class="mobile-header-actions">
+        <button class="mobile-mode-chip" id="mobile-mode-btn" title="Chuyển chế độ 45p / 15p">45p</button>
+        <span class="streak-pill" id="mobile-streak">🔥 1</span>
+        <button class="icon-btn mobile-settings-btn" id="mobile-theme-btn" aria-label="Đổi giao diện Sáng/Tối">🌙</button>
+        <button class="icon-btn mobile-settings-btn" id="mobile-settings-btn" aria-label="Cài đặt">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Workspace -->
+    <main class="main-content" id="main-content">
+      <!-- Views rendered dynamically by js/app.js -->
+    </main>
+
+    <!-- Mobile Native-Style Bottom Tab Bar -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Điều hướng điện thoại">
+      <button class="bottom-tab active" data-view="roadmap">
+        <span class="bottom-tab-icon">🗺️</span>
+        <span class="bottom-tab-label">Lộ trình</span>
+      </button>
+      <button class="bottom-tab" data-view="lab">
+        <span class="bottom-tab-icon">⚡</span>
+        <span class="bottom-tab-label">Luyện nhanh</span>
+      </button>
+      <button class="bottom-tab" data-view="srs">
+        <span class="bottom-tab-icon">🧠</span>
+        <span class="bottom-tab-label">Ôn SRS</span>
+        <span class="bottom-badge" id="mobile-srs-count">0</span>
+      </button>
+      <button class="bottom-tab" data-view="kpi">
+        <span class="bottom-tab-icon">📈</span>
+        <span class="bottom-tab-label">Chỉ số</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop hidden" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="settings-title">Cài đặt Giọng đọc & AI Thực chiến</h2>
+        <button class="icon-btn" id="close-settings-btn" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="accent-select">Giọng tiếng Anh mặc định (Multi-Accent)</label>
+          <select id="accent-select" class="input-field">
+            <option value="en-US">🇺🇸 Anh – Mỹ (US Standard)</option>
+            <option value="en-GB">🇬🇧 Anh – Anh (UK British)</option>
+            <option value="en-AU">🇦🇺 Anh – Úc (Australian)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="rate-range">Tốc độ nói mặc định: <strong id="rate-value">1.0x</strong></label>
+          <input type="range" id="rate-range" min="0.7" max="1.3" step="0.05" value="1.0" class="range-input" />
+          <div class="range-labels">
+            <span>0.7x (Chậm)</span>
+            <span>1.0x (Tự nhiên)</span>
+            <span>1.3x (Tốc độ cao)</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="sound-fx-toggle" class="checkbox-row">
+            <input type="checkbox" id="sound-fx-toggle" checked />
+            <span>Bật hiệu ứng âm thanh phản hồi (UI Sound FX)</span>
+          </label>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="form-group">
+          <label for="gemini-key-input">Gemini API Key (Tùy chọn cho AI Roleplay tự do)</label>
+          <input type="password" id="gemini-key-input" class="input-field" placeholder="Để trống nếu dùng chế độ Roleplay có sẵn..." autocomplete="off" />
+          <p class="field-help">
+            Không cần API key bạn vẫn luyện Roleplay tương tác 100% mượt mà. Nếu nhập Gemini API Key (chỉ lưu cục bộ trong trình duyệt của bạn), nhân vật nước ngoài sẽ phản hồi tự do mọi câu bạn nói và chấm sửa chi tiết bằng AI.
+          </p>
+        </div>
+
+        <div class="form-group" id="pwa-install-box">
+          <label>📱 Cài như ứng dụng trên điện thoại (PWA)</label>
+          <p class="field-help" id="pwa-install-desc">
+            • <strong>iPhone (Safari):</strong> Bấm nút <strong>Chia sẻ (↑)</strong> → chọn <strong>Thêm vào MH chính</strong>.<br />
+            • <strong>Android (Chrome):</strong> Bấm menu <strong>⋮</strong> → chọn <strong>Cài đặt ứng dụng / Thêm vào màn hình chính</strong>.
+          </p>
+          <button class="btn btn-secondary btn-sm hidden" id="pwa-install-btn" style="width:fit-content;">📲 Cài đặt ứng dụng ngay</button>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn btn-ghost danger-text" id="reset-progress-btn">Đặt lại tiến độ</button>
+          <div class="spacer"></div>
+          <button class="btn btn-primary" id="save-settings-btn">Lưu cài đặt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zen Mode Floating Exit Pill -->
+  <button class="zen-exit-btn hidden" id="zen-exit-btn">🧘 Thoát Zen Mode</button>
+
+  <!-- Quick Notebook Drawer -->
+  <div class="modal-backdrop hidden" id="notebook-modal" role="dialog" aria-modal="true" aria-labelledby="notebook-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="notebook-title">📒 Sổ Tay Cụm Hay (Lưu nhanh)</h2>
+        <button class="icon-btn" id="close-notebook-btn" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="nb-phrase">Cụm tiếng Anh vừa gặp</label>
+          <input type="text" id="nb-phrase" class="input-field" placeholder="VD: It's totally up to you" />
+        </div>
+        <div class="form-group">
+          <label for="nb-note">Nghĩa / Tình huống dùng (tiếng Việt)</label>
+          <input type="text" id="nb-note" class="input-field" placeholder="VD: Hoàn toàn tùy bạn quyết định" />
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" id="nb-save-srs-btn">+ Lưu sổ tay & Đẩy vào SRS</button>
+        </div>
+        <hr class="divider" />
+        <div id="notebook-list" style="display:flex; flex-direction:column; gap:8px; max-height:240px; overflow-y:auto;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2-Minute Diagnostic Quiz Modal -->
+  <div class="modal-backdrop hidden" id="diagnostic-modal" role="dialog" aria-modal="true" aria-labelledby="diag-title">
+    <div class="modal-card" style="max-width:580px;">
+      <div class="modal-header">
+        <h2 id="diag-title">🧭 Test Chẩn Đoán Nhanh B1 (2 Phút)</h2>
+        <button class="icon-btn" id="close-diag-btn" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body" id="diag-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
